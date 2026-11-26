@@ -1,0 +1,36 @@
+:root {
+  --text: #262626; --muted: #8c8d8f; --sub: #5c5e61; --line: #ededed; --line2: #e3e3e5;
+  --surf: #f4f4f5; --bg: #f9fafb; --white: #fff; --purple: #623cea; --p-tint: #efebfd;
+  --red: #e72d2d; --r-tint: #fdeded; --r-line: #f8caca; --amber: #a15c00; --a-tint: #fff4e0;
+  --green: #17804a; --g-tint: #e6f6ec;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: 'DM Sans', system-ui, sans-serif; font-size: 14px; line-height: 20px; color: var(--text); background: var(--bg); }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3, p { margin: 0; font-weight: 500; }
+
+/* shared utilities */
+.card { border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.muted { color: var(--muted); }
+.sub { color: var(--sub); }
+.small { font-size: 12px; line-height: 16px; font-weight: 500; }
+.m { font-weight: 500; }
+.h16 { font-size: 16px; line-height: 24px; font-weight: 500; }
+.h20 { font-size: 20px; line-height: 28px; font-weight: 500; }
+.h24 { font-size: 24px; line-height: 32px; font-weight: 500; }
+.red { color: var(--red); }
+.row { display: flex; align-items: center; gap: 8px; }
+.stack { display: flex; flex-direction: column; }
+.between { justify-content: space-between; }
+.grow { flex: 1; min-width: 0; }
+.link { color: var(--purple); font-weight: 500; background: none; border: 0; padding: 0; display: inline-flex; align-items: center; gap: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.tbl th { background: var(--surf); color: var(--muted); font-size: 12px; font-weight: 500; text-align: left; height: 40px; padding: 0 16px; white-space: nowrap; }
+.tbl td { border-top: 1px solid var(--line); height: 56px; padding: 0 16px; white-space: nowrap; }
+.tbl tr.click { cursor: pointer; }
+.tbl tr.click:hover td { background: var(--bg); }
