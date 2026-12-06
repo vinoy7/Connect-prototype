@@ -30,7 +30,7 @@
     <div class="card bx stack"><span class="m muted">Credit available</span><span class="row" style="align-items:baseline"><Amt v={t.available} size={24} weight={500} /><span class="muted">of <Amt v={t.limit} /></span></span><Bar segs={[[t.pct, 'var(--purple)']]} /><span class="small muted"><Amt v={t.used} size={12} /> used ({Math.round(t.pct * 100)}%)</span></div>
   </div>
   <div class="tabs row" role="tablist">
-    {#each ['Overview', 'Catalog', 'Invoices', 'Statements', 'Passbook'] as l}
+    {#each ['Invoices', 'Catalog', 'Statements', 'Passbook', 'Overview'] as l}
       <button role="tab" aria-selected={tab === l} class:on={tab === l} onclick={() => (tab = l)}>{l}{#if l === 'Invoices'}<span class="cnt">{w.invoices.length}</span>{/if}</button>
     {/each}
   </div>
