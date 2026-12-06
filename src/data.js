@@ -6,15 +6,15 @@ export const wholesalers = [
     id: 'atlas',
     // Catalog as published by the wholesaler: price is per pack (excl. VAT), perPack = units in one pack.
     catalog: [
-      { sku: 'AT-101', name: 'Seybrew lager', size: '500 ml', perPack: 24, price: 912, crate: true },
-      { sku: 'AT-114', name: 'Basmati rice', size: '5 kg', perPack: 4, price: 980 },
-      { sku: 'AT-120', name: 'Sunflower oil', size: '2 L', perPack: 6, price: 438 },
-      { sku: 'AT-133', name: 'Corned beef', size: '340 g', perPack: 12, price: 396 },
-      { sku: 'AT-141', name: 'Full cream milk powder', size: '2.5 kg', perPack: 4, price: 1250 },
+      { sku: 'AT-101', name: 'Seybrew Lager', size: '500 ml', perPack: 24, price: 912, crate: true },
+      { sku: 'AT-114', name: 'Basmati Rice', size: '5 kg', perPack: 4, price: 980 },
+      { sku: 'AT-120', name: 'Sunflower Oil', size: '2 L', perPack: 6, price: 438 },
+      { sku: 'AT-133', name: 'Corned Beef', size: '340 g', perPack: 12, price: 396 },
+      { sku: 'AT-141', name: 'Full Cream Milk Powder', size: '2.5 kg', perPack: 4, price: 1250 },
       { sku: 'AT-152', name: 'Spaghetti', size: '500 g', perPack: 20, price: 270 },
-      { sku: 'AT-160', name: 'Sardines in tomato sauce', size: '155 g', perPack: 48, price: 528 },
-      { sku: 'AT-175', name: 'White sugar', size: '2 kg', perPack: 10, price: 290 },
-      { sku: 'AT-182', name: 'Chocolate wafer bar', size: '45 g', perPack: 24, price: 336 },
+      { sku: 'AT-160', name: 'Sardines in Tomato Sauce', size: '155 g', perPack: 48, price: 528 },
+      { sku: 'AT-175', name: 'White Sugar', size: '2 kg', perPack: 10, price: 290 },
+      { sku: 'AT-182', name: 'Chocolate Wafer Bar', size: '45 g', perPack: 24, price: 336 },
     ],
     orders: [
       { no: 'PO-1048', placed: '2026-11-25', status: 'Requested', remarks: 'Please deliver before 10am, shop opens at 8.', history: { Requested: '2026-11-25' }, lines: [{ sku: 'AT-101', qty: 4 }, { sku: 'AT-114', qty: 10 }] },
@@ -55,12 +55,12 @@ export const wholesalers = [
     id: 'seabreeze',
     // Catalog as published by the wholesaler: price is per pack (excl. VAT), perPack = units in one pack.
     catalog: [
-      { sku: 'SB-201', name: 'Laundry powder', size: '3 kg', perPack: 4, price: 672 },
-      { sku: 'SB-208', name: 'Dishwashing liquid', size: '750 ml', perPack: 12, price: 252 },
-      { sku: 'SB-215', name: 'Toilet tissue, 10 rolls', size: '10 rolls', perPack: 6, price: 579 },
+      { sku: 'SB-201', name: 'Laundry Powder', size: '3 kg', perPack: 4, price: 672 },
+      { sku: 'SB-208', name: 'Dishwashing Liquid', size: '750 ml', perPack: 12, price: 252 },
+      { sku: 'SB-215', name: 'Toilet Tissue, 10 Rolls', size: '10 rolls', perPack: 6, price: 579 },
       { sku: 'SB-222', name: 'Bleach', size: '2 L', perPack: 6, price: 147 },
-      { sku: 'SB-230', name: 'Bath soap', size: '100 g', perPack: 48, price: 204 },
-      { sku: 'SB-238', name: 'Garbage bags, 50 pcs', size: '50 bags', perPack: 10, price: 58 },
+      { sku: 'SB-230', name: 'Bath Soap', size: '100 g', perPack: 48, price: 204 },
+      { sku: 'SB-238', name: 'Garbage Bags, 50 Pcs', size: '50 bags', perPack: 10, price: 58 },
     ],
     orders: [
       { no: 'PO-2012', placed: '2026-11-24', status: 'Accepted', history: { Requested: '2026-11-24', Accepted: '2026-11-25' }, lines: [{ sku: 'SB-201', qty: 20 }, { sku: 'SB-215', qty: 30 }] },
@@ -90,12 +90,12 @@ export const wholesalers = [
     id: 'island',
     // Catalog as published by the wholesaler: price is per pack (excl. VAT), perPack = units in one pack.
     catalog: [
-      { sku: 'IB-301', name: 'Mineral water', size: '1.5 L', perPack: 12, price: 96 },
+      { sku: 'IB-301', name: 'Mineral Water', size: '1.5 L', perPack: 12, price: 96 },
       { sku: 'IB-305', name: 'Cola', size: '330 ml', perPack: 24, price: 264 },
-      { sku: 'IB-312', name: 'Orange juice', size: '1 L', perPack: 12, price: 312 },
+      { sku: 'IB-312', name: 'Orange Juice', size: '1 L', perPack: 12, price: 312 },
       { sku: 'IB-318', name: 'Seybrew', size: '330 ml', perPack: 24, price: 432, crate: true },
       { sku: 'IB-324', name: 'Guinness', size: '330 ml', perPack: 24, price: 696 },
-      { sku: 'IB-330', name: 'PET soda', size: '50 cl', perPack: 12, price: 108 },
+      { sku: 'IB-330', name: 'PET Soda', size: '50 cl', perPack: 12, price: 108 },
     ],
     orders: [
       { no: 'PO-3004', placed: '2026-11-17', status: 'Delivered', invoice: 'IBC-4410', history: { Requested: '2026-11-17', Accepted: '2026-11-17', 'Out for delivery': '2026-11-19', Delivered: '2026-11-19' }, lines: [{ sku: 'IB-301', qty: 40 }, { sku: 'IB-305', qty: 20 }, { sku: 'IB-324', qty: 8 }] },

@@ -10,6 +10,7 @@
 </span>
 <style>
   .th { display: grid; place-items: center; background: var(--surf); border-radius: 8px; flex-shrink: 0; overflow: hidden; }
-  .fill { width: 100%; aspect-ratio: 4 / 3; }
+  .fill { width: 100%; aspect-ratio: 4 / 3; background: var(--white); border: 1px solid var(--line); position: relative; }
+  .fill img { position: absolute; inset: 0; }
   img { width: 100%; height: 100%; object-fit: contain; background: var(--white); }
 </style>
