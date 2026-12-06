@@ -6,7 +6,7 @@ export const wholesalers = [
     id: 'atlas',
     // Catalog as published by the wholesaler: price is per pack (excl. VAT), perPack = units in one pack.
     catalog: [
-      { sku: 'AT-101', name: 'Seybrew lager', size: '500 ml', perPack: 24, price: 912 },
+      { sku: 'AT-101', name: 'Seybrew lager', size: '500 ml', perPack: 24, price: 912, crate: true },
       { sku: 'AT-114', name: 'Basmati rice', size: '5 kg', perPack: 4, price: 980 },
       { sku: 'AT-120', name: 'Sunflower oil', size: '2 L', perPack: 6, price: 438 },
       { sku: 'AT-133', name: 'Corned beef', size: '340 g', perPack: 12, price: 396 },
@@ -93,7 +93,7 @@ export const wholesalers = [
       { sku: 'IB-301', name: 'Mineral water', size: '1.5 L', perPack: 12, price: 96 },
       { sku: 'IB-305', name: 'Cola', size: '330 ml', perPack: 24, price: 264 },
       { sku: 'IB-312', name: 'Orange juice', size: '1 L', perPack: 12, price: 312 },
-      { sku: 'IB-318', name: 'Seybrew', size: '330 ml', perPack: 24, price: 432 },
+      { sku: 'IB-318', name: 'Seybrew', size: '330 ml', perPack: 24, price: 432, crate: true },
       { sku: 'IB-324', name: 'Guinness', size: '330 ml', perPack: 24, price: 696 },
       { sku: 'IB-330', name: 'PET soda', size: '50 cl', perPack: 12, price: 108 },
     ],
@@ -140,7 +140,9 @@ export const orderTotal = (w, o) => o.lines.reduce((s, l) => s + item(w, l.sku).
 export const VAT = 0.15; // Seychelles VAT
 // Crates and bottles every wholesaler takes deposits on / back. Negative price = credit to the retailer.
 const RETURNABLES = [['RT-1', 'Empty crate - deposit', 20], ['RT-2', 'Empty crate + bottles - deposit', 116], ['RT-3', 'Empty crate - return', -20], ['RT-4', 'Full crates standard - return', -116], ['RT-5', 'Full crates arranged - return', -117.15]];
-for (const w of wholesalers) w.returnables = RETURNABLES.map(([sku, name, price]) => ({ sku, name, size: '1 pc', perPack: 24, price }));
+// RT-2 is filled by the empty crate counter: 1 crate + bottles deposit per pack of a crate item (crate: true).
+export const CRATE_SKU = 'RT-2';
+for (const w of wholesalers) w.returnables = RETURNABLES.map(([sku, name, price]) => ({ sku, name, size: '1 pc', perPack: 24, price, auto: sku === CRATE_SKU }));
 
 // ---------- helpers ----------
 const DAY = 86400000;

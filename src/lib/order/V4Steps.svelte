@@ -25,7 +25,7 @@
     <span class="row" style="gap:12px">
       {#if step > 1}<button class="btn ghost" onclick={() => step--}>Back</button>{/if}
       {#if step < 3}<button class="btn" disabled={!cart.lines.length} onclick={() => step++}>Next</button>
-      {:else}<button class="btn" disabled={!cart.lines.length} onclick={oncreate}>Create order</button>{/if}
+      {:else}<button class="btn" disabled={!cart.lines.length || cart.over} onclick={oncreate}>Create order</button>{/if}
     </span>
   </footer>
 </div>

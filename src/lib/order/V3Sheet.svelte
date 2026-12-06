@@ -23,9 +23,9 @@
           <td><span class="row" style="gap:12px"><Thumb sku={l.sku} size={32} /><span class="iname">{l.name}</span></span></td>
           <td class="imeta">{packLabel(l)}</td>
           <td><Amt v={l.price} prefix="" /></td>
-          <td><Stepper value={l.qty} onset={(x) => cart.set(l.sku, x)} label={l.name} /></td>
+          <td>{#if l.auto}<span class="sub" title="Counted automatically from items that need crates">{l.qty}</span>{:else}<Stepper value={l.qty} onset={(x) => cart.set(l.sku, x)} label={l.name} />{/if}</td>
           <td><Amt v={l.price * l.qty} prefix="" weight={500} /></td>
-          <td><button class="ibtn" aria-label="Remove {l.name}" onclick={() => cart.set(l.sku, 0)}><Icon name="trash" /></button></td>
+          <td>{#if !l.auto}<button class="ibtn" aria-label="Remove {l.name}" onclick={() => cart.set(l.sku, 0)}><Icon name="trash" /></button>{/if}</td>
         </tr>
       {/each}
       <tr>
