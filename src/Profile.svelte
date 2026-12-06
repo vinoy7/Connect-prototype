@@ -2,7 +2,7 @@
   // Profile for one wholesaler connection (opened from the Connect table)
   import Avatar from './lib/Avatar.svelte'; import Verified from './lib/Verified.svelte';
   import Amt from './lib/Amt.svelte'; import Bar from './lib/Bar.svelte'; import Pills from './lib/Pills.svelte';
-  import InvoiceTable from './lib/InvoiceTable.svelte'; import StatementList from './lib/StatementList.svelte'; import Passbook from './lib/Passbook.svelte'; import Details from './lib/Details.svelte';
+  import InvoiceTable from './lib/InvoiceTable.svelte'; import StatementList from './lib/StatementList.svelte'; import Passbook from './lib/Passbook.svelte'; import Details from './lib/Details.svelte'; import Catalog from './lib/Catalog.svelte';
   import { wholesalers, totals, status, isPartial, statementMonths } from './data.js';
   let { wid } = $props();
   let w = $derived(wholesalers.find((x) => x.id === wid));
@@ -30,7 +30,7 @@
     <div class="card bx stack"><span class="m muted">Credit available</span><span class="row" style="align-items:baseline"><Amt v={t.available} size={24} weight={500} /><span class="muted">of <Amt v={t.limit} /></span></span><Bar segs={[[t.pct, 'var(--purple)']]} /><span class="small muted"><Amt v={t.used} size={12} /> used ({Math.round(t.pct * 100)}%)</span></div>
   </div>
   <div class="tabs row" role="tablist">
-    {#each ['Overview', 'Invoices', 'Statements', 'Passbook'] as l}
+    {#each ['Overview', 'Catalog', 'Invoices', 'Statements', 'Passbook'] as l}
       <button role="tab" aria-selected={tab === l} class:on={tab === l} onclick={() => (tab = l)}>{l}{#if l === 'Invoices'}<span class="cnt">{w.invoices.length}</span>{/if}</button>
     {/each}
   </div>
@@ -38,6 +38,7 @@
     <Pills items={Object.keys(F)} bind:value={filter} label="Invoice status" />
     <InvoiceTable invoices={list} />
   {:else if tab === 'Overview'}<Details b={w} />
+  {:else if tab === 'Catalog'}<Catalog {w} />
   {:else if tab === 'Statements'}<StatementList months={statementMonths(w)} />
   {:else}<Passbook entries={w.passbook} />{/if}
 </div>

@@ -4,6 +4,25 @@ export const TODAY = '2026-11-26';
 export const wholesalers = [
   {
     id: 'atlas',
+    // Catalog as published by the wholesaler: price is per pack (excl. VAT), perPack = units in one pack.
+    catalog: [
+      { sku: 'AT-101', name: 'Seybrew lager', size: '500 ml', perPack: 24, price: 912 },
+      { sku: 'AT-114', name: 'Basmati rice', size: '5 kg', perPack: 4, price: 980 },
+      { sku: 'AT-120', name: 'Sunflower oil', size: '2 L', perPack: 6, price: 438 },
+      { sku: 'AT-133', name: 'Corned beef', size: '340 g', perPack: 12, price: 396 },
+      { sku: 'AT-141', name: 'Full cream milk powder', size: '2.5 kg', perPack: 4, price: 1250 },
+      { sku: 'AT-152', name: 'Spaghetti', size: '500 g', perPack: 20, price: 270 },
+      { sku: 'AT-160', name: 'Sardines in tomato sauce', size: '155 g', perPack: 48, price: 528 },
+      { sku: 'AT-175', name: 'White sugar', size: '2 kg', perPack: 10, price: 290 },
+      { sku: 'AT-182', name: 'Chocolate wafer bar', size: '45 g', perPack: 24, price: 336 },
+    ],
+    orders: [
+      { no: 'PO-1048', placed: '2026-11-25', status: 'Requested', remarks: 'Please deliver before 10am, shop opens at 8.', history: { Requested: '2026-11-25' }, lines: [{ sku: 'AT-101', qty: 4 }, { sku: 'AT-114', qty: 10 }] },
+      { no: 'PO-1041', placed: '2026-11-21', status: 'Out for delivery', history: { Requested: '2026-11-21', Accepted: '2026-11-22', 'Out for delivery': '2026-11-26' }, lines: [{ sku: 'AT-120', qty: 5 }, { sku: 'AT-133', qty: 3 }, { sku: 'AT-175', qty: 4 }] },
+      { no: 'PO-1032', placed: '2026-11-15', status: 'Delivered', invoice: 'INV-987760', history: { Requested: '2026-11-15', Accepted: '2026-11-16', 'Out for delivery': '2026-11-18', Delivered: '2026-11-18' }, lines: [{ sku: 'AT-101', qty: 10 }, { sku: 'AT-160', qty: 12 }, { sku: 'AT-152', qty: 6 }] },
+      { no: 'PO-1019', placed: '2026-11-03', status: 'Delivered', invoice: 'INV-987731', history: { Requested: '2026-11-03', Accepted: '2026-11-04', 'Out for delivery': '2026-11-06', Delivered: '2026-11-06' }, lines: [{ sku: 'AT-114', qty: 10 }, { sku: 'AT-141', qty: 5 }, { sku: 'AT-175', qty: 10 }] },
+      { no: 'PO-1007', placed: '2026-10-25', status: 'Declined', reason: 'Seybrew lager 50cl out of stock until December', history: { Requested: '2026-10-25', Declined: '2026-10-26' }, lines: [{ sku: 'AT-101', qty: 20 }] },
+    ],
     type: 'Wholesaler', category: 'Food & beverages', tin: '210448731', license: '1873402-2', area: 'Mahé',
     address: 'Unit 7, Providence Industrial Estate', attachment: 'Trade license.pdf', verifiedOn: 'Nov 04, 2025',
     owner: { name: 'Eric Peter', ordersMobile: '+248 2712040', mobile: '+248 2512309', email: 'orders@atlasfoods.sc' },
@@ -34,6 +53,19 @@ export const wholesalers = [
   },
   {
     id: 'seabreeze',
+    // Catalog as published by the wholesaler: price is per pack (excl. VAT), perPack = units in one pack.
+    catalog: [
+      { sku: 'SB-201', name: 'Laundry powder', size: '3 kg', perPack: 4, price: 672 },
+      { sku: 'SB-208', name: 'Dishwashing liquid', size: '750 ml', perPack: 12, price: 252 },
+      { sku: 'SB-215', name: 'Toilet tissue, 10 rolls', size: '10 rolls', perPack: 6, price: 579 },
+      { sku: 'SB-222', name: 'Bleach', size: '2 L', perPack: 6, price: 147 },
+      { sku: 'SB-230', name: 'Bath soap', size: '100 g', perPack: 48, price: 204 },
+      { sku: 'SB-238', name: 'Garbage bags, 50 pcs', size: '50 bags', perPack: 10, price: 58 },
+    ],
+    orders: [
+      { no: 'PO-2012', placed: '2026-11-24', status: 'Accepted', history: { Requested: '2026-11-24', Accepted: '2026-11-25' }, lines: [{ sku: 'SB-201', qty: 20 }, { sku: 'SB-215', qty: 30 }] },
+      { no: 'PO-2005', placed: '2026-11-08', status: 'Delivered', invoice: 'SBT-2210', history: { Requested: '2026-11-08', Accepted: '2026-11-08', 'Out for delivery': '2026-11-10', Delivered: '2026-11-10' }, lines: [{ sku: 'SB-208', qty: 25 }, { sku: 'SB-222', qty: 40 }, { sku: 'SB-230', qty: 30 }] },
+    ],
     type: 'Wholesaler', category: 'Household & groceries', tin: '233190825', license: '2011576-4', area: 'Praslin',
     address: 'Baie Ste Anne Road, Warehouse 3', attachment: 'Trade license.pdf', verifiedOn: 'Sep 18, 2026',
     owner: { name: 'Marie-Claire Labiche', ordersMobile: '+248 2780155', mobile: '+248 2534871', email: 'sales@seabreeze.sc' },
@@ -56,6 +88,18 @@ export const wholesalers = [
   },
   {
     id: 'island',
+    // Catalog as published by the wholesaler: price is per pack (excl. VAT), perPack = units in one pack.
+    catalog: [
+      { sku: 'IB-301', name: 'Mineral water', size: '1.5 L', perPack: 12, price: 96 },
+      { sku: 'IB-305', name: 'Cola', size: '330 ml', perPack: 24, price: 264 },
+      { sku: 'IB-312', name: 'Orange juice', size: '1 L', perPack: 12, price: 312 },
+      { sku: 'IB-318', name: 'Seybrew', size: '330 ml', perPack: 24, price: 432 },
+      { sku: 'IB-324', name: 'Guinness', size: '330 ml', perPack: 24, price: 696 },
+      { sku: 'IB-330', name: 'PET soda', size: '50 cl', perPack: 12, price: 108 },
+    ],
+    orders: [
+      { no: 'PO-3004', placed: '2026-11-17', status: 'Delivered', invoice: 'IBC-4410', history: { Requested: '2026-11-17', Accepted: '2026-11-17', 'Out for delivery': '2026-11-19', Delivered: '2026-11-19' }, lines: [{ sku: 'IB-301', qty: 40 }, { sku: 'IB-305', qty: 20 }, { sku: 'IB-324', qty: 8 }] },
+    ],
     type: 'Wholesaler', category: 'Beverages', tin: '228765013', license: '1990321-7', area: 'Mahé',
     address: 'Plot 14, Roche Caiman Commercial Zone', attachment: 'Trade license.pdf', verifiedOn: 'Aug 21, 2026',
     owner: { name: 'Marie Hoareau', ordersMobile: '+248 2764420', mobile: '+248 2598110', email: 'hello@islandbev.sc' },
@@ -85,6 +129,18 @@ export const TYPES = {
   cash: { label: 'Cash sale', icon: 'cash', tone: 'grey', group: 'Cash sales' },
   open: { label: 'Opening balance', icon: 'book', tone: 'grey', group: 'Opening balance' },
 };
+
+// Order status -> Badge kind; steps shown in the order timeline.
+export const ORDER_BADGE = { Requested: 'due', Accepted: 'partial', 'Out for delivery': 'partial', Delivered: 'paid', Declined: 'overdue' };
+export const orderSteps = (o) => (o.status === 'Declined' ? ['Requested', 'Declined'] : ['Requested', 'Accepted', 'Out for delivery', 'Delivered']);
+export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+export const packLabel = (i) => `${i.size} · Pack of ${i.perPack}`;
+export const item = (w, sku) => [...w.catalog, ...w.returnables].find((i) => i.sku === sku);
+export const orderTotal = (w, o) => o.lines.reduce((s, l) => s + item(w, l.sku).price * l.qty, 0);
+export const VAT = 0.15; // Seychelles VAT
+// Crates and bottles every wholesaler takes deposits on / back. Negative price = credit to the retailer.
+const RETURNABLES = [['RT-1', 'Empty crate - deposit', 20], ['RT-2', 'Empty crate + bottles - deposit', 116], ['RT-3', 'Empty crate - return', -20], ['RT-4', 'Full crates standard - return', -116], ['RT-5', 'Full crates arranged - return', -117.15]];
+for (const w of wholesalers) w.returnables = RETURNABLES.map(([sku, name, price]) => ({ sku, name, size: '1 pc', perPack: 24, price }));
 
 // ---------- helpers ----------
 const DAY = 86400000;
