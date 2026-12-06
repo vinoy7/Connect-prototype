@@ -11,7 +11,7 @@
 <div class="v1 stack">
   <div class="panel stack">
     <label class="search row">
-      <img src="/figma/search.svg" width="20" height="20" alt="" />
+      <img src="figma/search.svg" width="20" height="20" alt="" />
       <input type="search" placeholder="Search an item" aria-label="Search an item" bind:value={q} />
     </label>
     <div class="wrap">
@@ -39,7 +39,7 @@
     </div>
     <div class="tot">
       <div class="r row">
-        <span class="grow ai"><img src="/figma/ai.svg" width="24" height="24" alt="" /></span>
+        <span class="grow ai"><img src="figma/ai.svg" width="24" height="24" alt="" /></span>
         <span class="w120 c">Total</span><span class="w132 c">{cart.packs}</span><span class="w160 c"><Amt v={cart.total} prefix="" size={16} /></span>
       </div>
       <div class="line"></div>

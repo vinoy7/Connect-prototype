@@ -5,7 +5,7 @@
   let broken = $state(false);
 </script>
 <span class="th" class:fill style={fill ? '' : `width:${size}px;height:${size}px`}>
-  {#if sku && !broken}<img src="/items/{sku}.jpg" alt="" loading="lazy" onerror={() => (broken = true)} />
+  {#if sku && !broken}<img src="items/{sku}.jpg" alt="" loading="lazy" onerror={() => (broken = true)} />
   {:else}<Icon name="image" size={fill ? 32 : Math.round(size * 0.42)} color="var(--muted)" />{/if}
 </span>
 <style>
