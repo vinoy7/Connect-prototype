@@ -82,6 +82,6 @@
   .tot .c { padding: 6px 16px; font-size: 16px; line-height: 24px; }
   .ai { padding-left: 12px; display: flex; }
   .line { height: 1px; background: var(--line2); margin: 0 12px; }
-  .foot { gap: 16px; align-items: flex-end; flex-shrink: 0; }
+  .foot { gap: 16px; align-items: flex-end; justify-content: space-between; flex-shrink: 0; }
   .warn { color: var(--amber); }
 </style>
