@@ -63,5 +63,5 @@
   .it { padding: 12px; gap: 12px; }
   .chev { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; }
   .chev:hover { background: var(--p-tint); }
-  .toast { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 10; background: var(--text); color: var(--white); padding: 12px 20px; border-radius: 8px; font-weight: 500; box-shadow: 0 8px 24px rgb(17 17 17 / 0.16); }
+  .toast { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 10; background: var(--text); color: var(--white); padding: 12px 20px; border-radius: 8px; font-weight: 450; box-shadow: 0 8px 24px rgb(17 17 17 / 0.16); }
 </style>

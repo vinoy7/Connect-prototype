@@ -30,7 +30,7 @@
           {#if showWholesaler}<td>{e.wholesaler}</td>{/if}
           <td>{#if e.debit}<Amt v={e.debit} prefix="" />{:else}<span class="dash">—</span>{/if}</td>
           <td>{#if e.credit}<Amt v={e.credit} prefix="" color="var(--green)" />{:else}<span class="dash">—</span>{/if}</td>
-          {#if !showWholesaler}<td><Amt v={e.balance} prefix="" weight={500} color={e.type === 'cash' ? 'var(--muted)' : 'inherit'} /></td>{/if}
+          {#if !showWholesaler}<td><Amt v={e.balance} prefix="" weight={450} color={e.type === 'cash' ? 'var(--muted)' : 'inherit'} /></td>{/if}
         </tr>
       {/if}
     {:else}

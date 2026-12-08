@@ -13,6 +13,7 @@
     "vite": "^6.4.6"
   },
   "dependencies": {
+    "@lisse/core": "^0.5.2",
     "lottie-web": "^5.13.0"
   }
 }

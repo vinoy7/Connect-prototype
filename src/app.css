@@ -3,6 +3,7 @@
   --surf: #f4f4f5; --bg: #f9fafb; --white: #fff; --purple: #623cea; --p-tint: #efebfd;
   --red: #e72d2d; --r-tint: #fdeded; --r-line: #f8caca; --amber: #a15c00; --a-tint: #fff4e0;
   --green: #17804a; --g-tint: #e6f6ec;
+  --field: #d4d4d6; --p-wash: #faf8ff; --r-wash: #fff8f7; --r-wash-line: #fee2e0;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
@@ -10,33 +11,33 @@ body { font-family: 'DM Sans', system-ui, sans-serif; font-size: 14px; line-heig
 button, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; border-radius: 6px; }
-h1, h2, h3, p { margin: 0; font-weight: 500; }
+h1, h2, h3, p { margin: 0; font-weight: 450; }
 
 /* shared utilities */
 .card { border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
 .muted { color: var(--muted); }
 .sub { color: var(--sub); }
-.small { font-size: 12px; line-height: 16px; font-weight: 500; }
-.m { font-weight: 500; }
-.h16 { font-size: 16px; line-height: 24px; font-weight: 500; }
-.h20 { font-size: 20px; line-height: 28px; font-weight: 500; }
-.h24 { font-size: 24px; line-height: 32px; font-weight: 500; }
+.small { font-size: 12px; line-height: 16px; font-weight: 450; }
+.m { font-weight: 450; }
+.h16 { font-size: 16px; line-height: 24px; font-weight: 450; }
+.h20 { font-size: 20px; line-height: 28px; font-weight: 450; }
+.h24 { font-size: 24px; line-height: 32px; font-weight: 450; }
 .red { color: var(--red); }
 .row { display: flex; align-items: center; gap: 8px; }
 .stack { display: flex; flex-direction: column; }
 .between { justify-content: space-between; }
 .grow { flex: 1; min-width: 0; }
-.link { color: var(--purple); font-weight: 500; background: none; border: 0; padding: 0; display: inline-flex; align-items: center; gap: 4px; }
+.link { color: var(--purple); font-weight: 450; background: none; border: 0; padding: 0; display: inline-flex; align-items: center; gap: 4px; }
 .num { font-variant-numeric: tabular-nums; }
 
 .tbl { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.tbl th { background: var(--surf); color: var(--muted); font-size: 12px; font-weight: 500; text-align: left; height: 40px; padding: 0 16px; white-space: nowrap; }
+.tbl th { background: var(--surf); color: var(--muted); font-size: 12px; font-weight: 450; text-align: left; height: 40px; padding: 0 16px; white-space: nowrap; }
 .tbl td { border-top: 1px solid var(--line); height: 56px; padding: 0 16px; white-space: nowrap; }
 .tbl tr.click { cursor: pointer; }
 .tbl tr.click:hover td { background: var(--bg); }
 
 /* buttons + dialogs (catalog / orders) */
-.btn { height: 40px; min-width: 100px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--purple); background: var(--purple); color: var(--white); font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn { height: 40px; min-width: 100px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--purple); background: var(--purple); color: var(--white); font-weight: 450; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .btn:hover { filter: brightness(1.08); }
 .btn:disabled { background: var(--line2); border-color: var(--line2); color: var(--muted); cursor: not-allowed; filter: none; }
 .btn.ghost { background: var(--white); color: var(--text); border-color: var(--line2); }
@@ -48,6 +49,8 @@ dialog { border: 0; padding: 0; color: var(--text); }
 dialog::backdrop { background: rgb(17 17 17 / 0.4); }
 .input { height: 40px; border: 1px solid var(--line2); border-radius: 8px; padding: 0 12px; font: inherit; color: var(--text); background: var(--white); }
 .input::placeholder { color: var(--muted); }
-.iname { font-size: 16px; line-height: 24px; font-weight: 500; }
+.iname { font-size: 16px; line-height: 24px; font-weight: 450; }
 .imeta { font-size: 14px; line-height: 20px; color: var(--muted); }
 textarea.input { max-width: 400px; height: auto; padding: 10px 12px; resize: vertical; min-height: 80px; }
+@media (max-width: 1200px) { #app > :not(.gate) { display: none !important; } } /* SmallScreen gate */
+:focus-visible { outline-offset: -2px; } /* clip-path squircles would cut an outside focus ring */

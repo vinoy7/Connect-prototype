@@ -18,7 +18,7 @@
       <div class="card it stack">
         <Thumb sku={i.sku} fill />
         <div class="stack" style="gap:2px"><span class="iname">{i.name}</span><span class="imeta">{i.size} · Pack of {i.perPack}</span></div>
-        <span class="row" style="gap:4px;align-items:baseline"><Amt v={i.price} weight={500} /><span class="small muted">per pack</span></span>
+        <span class="row" style="gap:4px;align-items:baseline"><Amt v={i.price} weight={450} /><span class="small muted">per pack</span></span>
         <Qty {cart} sku={i.sku} label={i.name} />
       </div>
     {:else}

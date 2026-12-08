@@ -15,7 +15,7 @@
 <div class="card meta">
   <div class="kv stack"><span class="small muted">Placed on</span><span>{fmtDate(o.placed)}</span></div>
   <div class="kv stack"><span class="small muted">Items</span><span>{plural(lines.length, 'item')}, {plural(lines.reduce((s, l) => s + l.qty, 0), 'pack')}</span></div>
-  <div class="kv stack"><span class="small muted">Order total (excl. VAT)</span><Amt v={total} weight={500} /></div>
+  <div class="kv stack"><span class="small muted">Order total (excl. VAT)</span><Amt v={total} weight={450} /></div>
   <div class="kv stack"><span class="small muted">Invoice</span>{#if o.invoice}<span class="m">{o.invoice}</span>{:else}<span class="muted">{o.status === 'Declined' ? 'Not applicable' : 'Issued on delivery'}</span>{/if}</div>
 </div>
 <section class="stack" style="gap:12px">
@@ -45,7 +45,7 @@
           <td><Amt v={l.price * l.qty} prefix="" /></td>
         </tr>
       {/each}
-      <tr class="tot"><td colspan="3" class="m">Total (excl. VAT)</td><td><Amt v={total} prefix="" weight={500} /></td></tr>
+      <tr class="tot"><td colspan="3" class="m">Total (excl. VAT)</td><td><Amt v={total} prefix="" weight={450} /></td></tr>
     </tbody>
   </table>
 </section>

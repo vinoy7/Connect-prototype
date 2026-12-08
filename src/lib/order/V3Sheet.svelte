@@ -24,7 +24,7 @@
           <td class="imeta">{packLabel(l)}</td>
           <td><Amt v={l.price} prefix="" /></td>
           <td>{#if l.auto}<span class="sub" title="Counted automatically from items that need crates">{l.qty}</span>{:else}<Stepper value={l.qty} onset={(x) => cart.set(l.sku, x)} label={l.name} />{/if}</td>
-          <td><Amt v={l.price * l.qty} prefix="" weight={500} /></td>
+          <td><Amt v={l.price * l.qty} prefix="" weight={450} /></td>
           <td>{#if !l.auto}<button class="ibtn" aria-label="Remove {l.name}" onclick={() => cart.set(l.sku, 0)}><Icon name="trash" /></button>{/if}</td>
         </tr>
       {/each}

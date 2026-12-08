@@ -21,7 +21,7 @@
     {:else}<div class="card pad"><Summary {w} {cart} editable={false} create={false} /></div>{/if}
   </div>
   <footer class="row between">
-    <span class="sub">{plural(cart.lines.length, 'item')} · <Amt v={cart.total} weight={500} /></span>
+    <span class="sub">{plural(cart.lines.length, 'item')} · <Amt v={cart.total} weight={450} /></span>
     <span class="row" style="gap:12px">
       {#if step > 1}<button class="btn ghost" onclick={() => step--}>Back</button>{/if}
       {#if step < 3}<button class="btn" disabled={!cart.lines.length} onclick={() => step++}>Next</button>
@@ -32,7 +32,7 @@
 <style>
   .wz { min-height: 100%; }
   .bar { list-style: none; margin: 0 auto; padding: 24px 24px 0; gap: 32px; }
-  .bar li { gap: 8px; color: var(--muted); font-weight: 500; }
+  .bar li { gap: 8px; color: var(--muted); font-weight: 450; }
   .bar li.on { color: var(--purple); }
   .bar li.done { color: var(--text); }
   .dot { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line2); font-size: 12px; }

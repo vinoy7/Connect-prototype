@@ -161,11 +161,47 @@ export function status(inv) {
 }
 export const isPartial = (inv) => inv.balance > 0 && inv.balance < inv.amount;
 
+// "Due" = everything still owed, overdue included (same meaning as the wholesaler side); overdue is the part past its date.
 export function totals(w) {
   let due = 0, overdue = 0;
-  for (const i of w.invoices) if (i.balance) (status(i).kind === 'overdue' ? (overdue += i.balance) : (due += i.balance));
-  const used = due + overdue;
-  return { due, overdue, used, limit: w.limit, available: w.limit - used, pct: used / w.limit };
+  for (const i of w.invoices) if (i.balance) { due += i.balance; if (status(i).kind === 'overdue') overdue += i.balance; }
+  return { due, overdue, used: due, limit: w.limit, available: w.limit - due, pct: due / w.limit };
+}
+
+// RT view of a wholesaler built from the invited vendor's numbers on the WS side (ws.js), so both sides match:
+// open invoices = full + partial, balances sum to the vendor's total due, the oldest carries the overdue amount,
+// the last `partial` ones are part-paid. Catalog, orders and details stay the wholesaler's own.
+const round50 = (n) => Math.round(n / 50) * 50;
+const addDays = (iso, n) => new Date(d(iso).getTime() + n * DAY).toISOString().slice(0, 10);
+export function fromVendor(base, v) {
+  const n = v.full + v.partial;
+  const due = Math.max(0, v.due), od = Math.min(v.overdue, due);
+  const open = [];
+  if (n && due) {
+    const odCount = od ? 1 : 0;
+    const rest = n - odCount;
+    if (od) open.push({ issued: '2026-10-12', balance: rest ? od : due });
+    const share = rest ? round50((due - od) / rest) : 0;
+    for (let k = 0; k < rest; k++) open.push({ issued: addDays('2026-11-20', -8 * k), balance: k === rest - 1 ? due - od - share * (rest - 1) : share });
+    open.forEach((inv, k) => (inv.partial = k >= n - v.partial));
+  }
+  const invoices = open.map((inv, k) => ({
+    no: `INV-${988200 - k * 37}`, issued: inv.issued, due: addDays(inv.issued, 30),
+    amount: inv.partial ? inv.balance + round50(inv.balance * 0.3) : inv.balance, balance: inv.balance,
+  }));
+  invoices.sort((a, b) => b.issued.localeCompare(a.issued));
+  const paid = base.invoices.filter((i) => i.balance === 0);
+  // passbook: replay invoices and payments oldest-first for running balances
+  const ev = [];
+  for (const i of [...invoices, ...paid]) {
+    ev.push({ date: i.issued, type: 'inv', ref: i.no, debit: i.amount });
+    if (i.paidOn) ev.push(i.via === 'FusePay' ? { date: i.paidOn, type: 'pay', ref: 'FP-' + i.no.slice(-5), credit: i.amount } : { date: i.paidOn, type: 'rec', ref: i.via, note: `Recorded by ${base.owner.name}`, credit: i.amount });
+    else if (i.amount > i.balance) ev.push({ date: addDays(i.issued, 10), type: 'rec', ref: 'Cash', note: 'Part payment recorded', credit: i.amount - i.balance });
+  }
+  ev.sort((a, b) => a.date.localeCompare(b.date));
+  let bal = 0;
+  const passbook = [{ date: base.since, type: 'open', ref: 'New connection', balance: 0 }, ...ev.map((e) => ({ ...e, balance: (bal += (e.debit || 0) - (e.credit || 0)) }))].reverse();
+  return { ...base, limit: v.limit, invoices: [...invoices, ...paid], passbook };
 }
 
 // Statements exist for every closed month since the connection started (current month still open).

@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame" clip-path="url(#clip0_0_856)">
+<path id="Ellipse 105" d="M5.92188 1.125C7.21481 1.125 8.45478 1.63862 9.36902 2.55286C10.2833 3.4671 10.7969 4.70707 10.7969 6C10.7969 7.29293 10.2833 8.53291 9.36902 9.44715C8.45478 10.3614 7.2148 10.875 5.92187 10.875L5.92187 6L5.92188 1.125Z" fill="#8C8D8F"/>
+<path id="Vector" d="M11 6C11 8.76142 8.76142 11 6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6Z" stroke-width="0.75" stroke-linejoin="round" stroke="#8C8D8F"/>
+</g>
+<defs>
+<clipPath id="clip0_0_856">
+<rect width="12" height="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -19,7 +19,7 @@
 <dialog bind:this={d} class="full" {onclose} oncancel={(e) => { e.preventDefault(); tryClose(); }}>
   <div class="wrap stack">
     <header class="top row between">
-      <img src="figma/logo.svg" width="117" height="32" alt="fusepay" />
+      <img src="./logo-fuse360.svg" width="118" height="32" alt="fuse360" />
       <button class="help"><img src="figma/help.svg" width="20" height="20" alt="" />Help</button>
     </header>
     <div class="sub row between">
@@ -55,7 +55,7 @@
   .full { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; background: var(--bg); }
   .wrap { height: 100%; }
   .top { height: 64px; padding: 16px 19px; background: var(--white); box-shadow: 0 1px 1.5px rgb(0 0 0 / 0.06); flex-shrink: 0; position: relative; z-index: 1; }
-  .help { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px; border: 0; border-radius: 8px; background: none; color: var(--purple); font-size: 16px; line-height: 24px; font-weight: 500; }
+  .help { display: inline-flex; align-items: center; gap: 8px; padding: 4px 6px; border: 0; border-radius: 8px; background: none; color: var(--purple); font-size: 16px; line-height: 24px; font-weight: 450; }
   .help:hover { background: var(--p-tint); }
   .sub { padding: 16px 19px; border-bottom: 1px solid var(--line); background: var(--bg); flex-shrink: 0; }
   .title { font-size: 20px; line-height: 28px; font-weight: 400; letter-spacing: -0.02em; }
@@ -65,7 +65,7 @@
   .x:hover { background: var(--surf); }
   .body { flex: 1; min-height: 0; overflow: auto; }
   .toast { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); width: 400px; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--white); box-shadow: 0 2px 4px rgb(0 0 0 / 0.04), 0 0 10px rgb(0 0 0 / 0.08); z-index: 5; animation: drop 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
-  .toast p { font-weight: 500; }
+  .toast p { font-weight: 450; }
   .ic { width: 32px; height: 32px; border-radius: 50%; background: #fee2e0; display: grid; place-items: center; flex-shrink: 0; }
   @keyframes drop { from { opacity: 0; transform: translate(-50%, -12px); } }
   @media (prefers-reduced-motion: reduce) { .toast { animation: none; } }

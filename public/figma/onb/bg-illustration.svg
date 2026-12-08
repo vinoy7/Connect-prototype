@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 787 768" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Background Illustration" clip-path="url(#clip0_0_32)">
+<g id="Vector 61" filter="url(#filter0_f_0_32)">
+<path d="M523.019 533.236L905.589 813.233C905.589 813.233 503.445 762.349 275.501 689.997C47.5564 617.644 -70.318 439.156 -70.318 439.156L-70 404.5C-70 404.5 110.739 264.096 327 178C543.261 91.9037 1037.54 -36.4267 1037.54 -36.4267L565.968 279.009L1252.47 449.919L523.019 533.236Z" fill="#7F5EF6"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_32" x="-270.318" y="-236.427" width="1722.79" height="1249.66" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="100" result="effect1_foregroundBlur_0_32"/>
+</filter>
+<clipPath id="clip0_0_32">
+<rect width="787" height="768" fill="white"/>
+</clipPath>
+</defs>
+</svg>

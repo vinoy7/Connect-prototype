@@ -18,7 +18,7 @@
           <div class="card po stack">
             <div class="row between"><span class="m">{o.no}</span><span class="small muted">{fmtDate(o.placed)}</span></div>
             <span class="sub grow">{names(o)}</span>
-            <div class="row between"><Amt v={orderTotal(w, o)} weight={500} /><button class="btn ghost" onclick={() => o.lines.forEach((l) => cart.add(l.sku, l.qty))}>Add these items</button></div>
+            <div class="row between"><Amt v={orderTotal(w, o)} weight={450} /><button class="btn ghost" onclick={() => o.lines.forEach((l) => cart.add(l.sku, l.qty))}>Add these items</button></div>
           </div>
         {/each}
       </div>
@@ -30,7 +30,7 @@
   </section>
 </div>
 <footer class="row between">
-  <span class="sub">{plural(cart.lines.length, 'item')} · <Amt v={cart.total} weight={500} /></span>
+  <span class="sub">{plural(cart.lines.length, 'item')} · <Amt v={cart.total} weight={450} /></span>
   <button class="btn" disabled={!cart.lines.length} onclick={() => rd.showModal()}>Review order</button>
 </footer>
 </div>

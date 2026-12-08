@@ -13,6 +13,7 @@
   let list = $derived(w.invoices.filter(F[filter]));
   let dueInv = $derived(w.invoices.filter((i) => status(i).kind === 'due').sort((a, b) => a.due.localeCompare(b.due)));
   let odInv = $derived(w.invoices.filter((i) => status(i).kind === 'overdue'));
+  let openN = $derived(w.invoices.filter((i) => i.balance > 0).length);
 </script>
 <div class="v stack">
   <div class="row between">
@@ -20,14 +21,14 @@
       <Avatar color={w.color} size={44} />
       <div class="stack" style="gap:4px">
         <div class="row"><h2 class="h20">{w.name}</h2><Verified /></div>
-        <span class="muted">{w.type} · {w.category}  ·  TIN {w.tin}  ·  License {w.license}  ·  {w.area}</span>
+        <span class="muted">{w.type} · {w.category}</span>
       </div>
     </div>
   </div>
   <div class="boxes">
-    <div class="card bx stack"><span class="m muted">Due</span><Amt v={t.due} size={24} weight={500} /><span class="small muted">{dueInv.length} invoices{dueInv[0] ? ' · next one ' + status(dueInv[0]).label.toLowerCase() : ''}</span></div>
-    <div class="card bx stack" class:od={t.overdue > 0}><span class="m">Overdue</span><Amt v={t.overdue} size={24} weight={500} /><span class="small">{t.overdue ? `${odInv.length} invoice · ${status(odInv[0]).label.replace('Overdue by ', '')} late` : 'Nothing overdue'}</span></div>
-    <div class="card bx stack"><span class="m muted">Credit available</span><span class="row" style="align-items:baseline"><Amt v={t.available} size={24} weight={500} /><span class="muted">of <Amt v={t.limit} /></span></span><Bar segs={[[t.pct, 'var(--purple)']]} /><span class="small muted"><Amt v={t.used} size={12} /> used ({Math.round(t.pct * 100)}%)</span></div>
+    <div class="card bx stack"><span class="m muted">Due</span><Amt v={t.due} size={24} weight={450} /><span class="small muted">{openN} invoice{openN === 1 ? '' : 's'}{dueInv[0] ? ' · next one ' + status(dueInv[0]).label.toLowerCase() : ''}</span></div>
+    <div class="card bx stack" class:od={t.overdue > 0}><span class="m">Overdue</span><Amt v={t.overdue} size={24} weight={450} /><span class="small">{t.overdue ? `${odInv.length} invoice · ${status(odInv[0]).label.replace('Overdue by ', '')} late` : 'Nothing overdue'}</span></div>
+    <div class="card bx stack"><span class="m muted">Credit available</span><span class="row" style="align-items:baseline"><Amt v={t.available} size={24} weight={450} /><span class="muted">of <Amt v={t.limit} /></span></span><Bar segs={[[t.pct, 'var(--purple)']]} /><span class="small muted"><Amt v={t.used} size={12} /> used ({Math.round(t.pct * 100)}%)</span></div>
   </div>
   <div class="tabs row" role="tablist">
     {#each ['Invoices', 'Catalog', 'Statements', 'Passbook', 'Overview'] as l}
@@ -48,7 +49,7 @@
   .bx { padding: 20px; gap: 8px; }
   .bx.od { background: var(--r-tint); border-color: var(--r-line); color: var(--red); }
   .tabs { gap: 28px; border-bottom: 1px solid var(--line); }
-  .tabs button { border: 0; background: none; padding: 0 0 12px; color: var(--muted); font-weight: 500; display: inline-flex; gap: 6px; align-items: center; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs button { border: 0; background: none; padding: 0 0 12px; color: var(--muted); font-weight: 450; display: inline-flex; gap: 6px; align-items: center; border-bottom: 2px solid transparent; margin-bottom: -1px; }
   .tabs button.on { color: var(--purple); border-color: var(--purple); }
   .cnt { font-size: 12px; background: var(--surf); border-radius: 10px; padding: 0 6px; }
   .on .cnt { background: var(--p-tint); }

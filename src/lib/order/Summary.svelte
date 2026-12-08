@@ -12,7 +12,7 @@
         <div class="stack" style="gap:2px"><span class="iname">{l.name}</span><span class="imeta">{l.size} · Pack of {l.perPack} · SR {l.price.toFixed(2)} per pack</span></div>
         <div class="row between">
           {#if editable && !l.auto}<Stepper value={l.qty} onset={(n) => cart.set(l.sku, n)} label={l.name} />{:else}<span class="sub">{plural(l.qty, 'pack')}</span>{/if}
-          <Amt v={l.price * l.qty} weight={500} />
+          <Amt v={l.price * l.qty} weight={450} />
         </div>
       </div>
     {:else}
@@ -28,8 +28,8 @@
     <div class="stack" style="gap:4px"><span class="small muted">Remarks</span><p>{cart.remarks}</p></div>
   {/if}
   <div class="stack" style="gap:4px">
-    <div class="row between"><span class="m">Total</span><Amt v={cart.total} weight={500} color={cart.over ? 'var(--red)' : 'inherit'} /></div>
-    <div class="row between"><span class="m">Total <span class="small muted">(incl. VAT)</span></span><Amt v={cart.total * (1 + VAT)} size={20} weight={500} color={cart.over ? 'var(--red)' : 'inherit'} /></div>
+    <div class="row between"><span class="m">Total</span><Amt v={cart.total} weight={450} color={cart.over ? 'var(--red)' : 'inherit'} /></div>
+    <div class="row between"><span class="m">Total <span class="small muted">(incl. VAT)</span></span><Amt v={cart.total * (1 + VAT)} size={20} weight={450} color={cart.over ? 'var(--red)' : 'inherit'} /></div>
   </div>
   {#if create}<button class="btn" disabled={!cart.lines.length || cart.over} onclick={oncreate}>Create order</button>{/if}
 </div>

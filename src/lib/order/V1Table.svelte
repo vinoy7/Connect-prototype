@@ -45,7 +45,7 @@
       <div class="r row">
         <span class="grow"></span>
         <span class="w252 c">Total <span class="small muted">(incl. VAT)</span></span>
-        <span class="w160 c"><Amt v={cart.total * (1 + VAT)} prefix="" size={18} weight={500} color={cart.over ? 'var(--red)' : 'inherit'} /></span>
+        <span class="w160 c"><Amt v={cart.total * (1 + VAT)} prefix="" size={18} weight={450} color={cart.over ? 'var(--red)' : 'inherit'} /></span>
       </div>
     </div>
   </div>
@@ -65,11 +65,11 @@
   .search:focus-within { outline: 2px solid var(--purple); outline-offset: 1px; }
   .wrap { flex: 1; min-height: 0; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
   table { width: 100%; border-collapse: collapse; }
-  th { position: sticky; top: 0; z-index: 1; background: var(--surf); color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 500; text-align: left; padding: 10px 16px; white-space: nowrap; }
+  th { position: sticky; top: 0; z-index: 1; background: var(--surf); color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 450; text-align: left; padding: 10px 16px; white-space: nowrap; }
   td { padding: 12px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   td.in { padding: 6px 16px; }
   .name { white-space: normal; }
-  .grp td { background: var(--bg); font-weight: 500; padding: 6px 16px; border-bottom: 0; }
+  .grp td { background: var(--bg); font-weight: 450; padding: 6px 16px; border-bottom: 0; }
   .w120 { width: 120px; } .w132 { width: 132px; } .w160 { width: 160px; } .w252 { width: 252px; }
   .qty { width: 100%; height: 36px; padding: 4px 10px; border: 1px solid #d4d4d6; border-radius: 6px; font: inherit; font-size: 16px; line-height: 24px; color: var(--text); -moz-appearance: textfield; }
   .qty.zero { color: var(--muted); }
